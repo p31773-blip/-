@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="screen" id="start">
+    <h1>เกมจับคู่ในบางมูลนาก</h1>
+    <button onclick="goTo('menu')">เริ่ม</button>
+</div>
+
+<div class="screen" id="menu">
+    <button class="backBtn" onclick="goTo('start')">ย้อนกลับ</button>
+    <h2>เมนูเกม</h2>
+    <button onclick="startGame()">เริ่มเกม</button>
+</div>
+
+<div class="screen" id="game">
+    <button class="backBtn" onclick="goTo('menu')">ย้อนกลับ</button>
+    <div class="top-bar">
+        <span>เวลา: <span id="time">60</span></span>
+        <span>คะแนน: <span id="score">0</span></span>
+    </div>
+    <div id="board"></div>
+</div>
+
+<div class="screen" id="win">
+    <h1>สุดยอดพ่อขุน👍🔥</h1>
+    <button onclick="restart()">เล่นอีกครั้ง</button>
+    <button onclick="goTo('menu')">กลับเมนู</button>
+</div>
+
+<div class="screen" id="lose">
+    <h1>อาจจะยังน้าาา!</h1>
+    <button onclick="restart()">ลองใหม่</button>
+    <button onclick="goTo('menu')">กลับเมนู</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

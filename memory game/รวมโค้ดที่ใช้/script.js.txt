@@ -1,0 +1,98 @@
+let images = [
+    "https://github.com/p31773-blip/memorygame/blob/main/1.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/2.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/3.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/4.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/5.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/6.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/7.png?raw=true",
+    "https://github.com/p31773-blip/memorygame/blob/main/8.png?raw=true"
+];
+
+let first = null, second = null;
+let lock = false;
+let matched = 0;
+let score = 0;
+let timeLeft = 60;
+let timer;
+
+function goTo(page){
+    document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+    document.getElementById(page).style.display="block";
+}
+goTo("start");
+
+function startGame(){
+    goTo("game");
+    setupGame();
+    timeLeft=60; score=0;
+    document.getElementById("score").textContent=score;
+    document.getElementById("time").textContent=timeLeft;
+    timer=setInterval(()=>{
+        timeLeft--;
+        document.getElementById("time").textContent=timeLeft;
+        if(timeLeft<=0) lose();
+    },1000);
+}
+
+function setupGame(){
+    let board=document.getElementById("board");
+    board.innerHTML="";
+    let set=images.concat(images).sort(()=>Math.random()-0.5);
+    matched=0;
+    const colors=[
+        'linear-gradient(135deg,#f6d365,#fda085)',
+        'linear-gradient(135deg,#a1c4fd,#c2e9fb)',
+        'linear-gradient(135deg,#84fab0,#8fd3f4)',
+        'linear-gradient(135deg,#fccb90,#d57eeb)',
+        'linear-gradient(135deg,#ffecd2,#fcb69f)',
+        'linear-gradient(135deg,#ff9a9e,#fad0c4)'
+    ];
+
+    set.forEach(src=>{
+        let card=document.createElement("div");
+        card.className="card";
+        card.dataset.img=src;
+        card.onclick=()=>flip(card);
+
+        let front=document.createElement("div");
+        front.className="face front";
+        front.textContent="?";
+        front.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+        let back=document.createElement("div");
+        back.className="face back";
+        let img=document.createElement("img");
+        img.src=src;
+        back.appendChild(img);
+
+        card.appendChild(front);
+        card.appendChild(back);
+        board.appendChild(card);
+    });
+}
+
+function flip(card){
+    if(lock || card.classList.contains("flip")) return;
+    card.classList.add("flip");
+    if(!first){ first=card; } 
+    else{
+        second=card; lock=true;
+        if(first.dataset.img===second.dataset.img){
+            matched++; score+=10;
+            document.getElementById("score").textContent=score;
+            first=null; second=null; lock=false;
+            if(matched===images.length) win();
+        } else{
+            setTimeout(()=>{
+                first.classList.remove("flip");
+                second.classList.remove("flip");
+                first=null; second=null; lock=false;
+            },700);
+        }
+    }
+}
+
+function win(){ clearInterval(timer); goTo("win"); }
+function lose(){ clearInterval(timer); goTo("lose"); }
+function restart(){ location.reload(); }
